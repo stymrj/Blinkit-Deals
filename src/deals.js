@@ -405,7 +405,7 @@
   const CSS = `
 :host{all:initial}
 *{box-sizing:border-box;margin:0}
-.app{--bg:#f4f6f8;--sf:#fff;--sf2:#edf3f0;--tx:#14231c;--mt:#54645c;--bd:#dce5df;--pr:#0b6c39;--pr2:#08582f;--ac:#f8cb46;--on:#111;--ok:#08723f;--hot:#b82821;
+.app{--bg:#f4f6f8;--sf:#fff;--sf2:#edf3f0;--tx:#14231c;--mt:#54645c;--bd:#dce5df;--pr:#0b6c39;--pr2:#08582f;--ac:#0c831f;--on:#111;--ok:#08723f;--hot:#b82821;
  position:absolute;inset:0;background:var(--bg);color:var(--tx);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
 .app.dark{color-scheme:dark;--bg:#101713;--sf:#17211a;--sf2:#223329;--tx:#edf4ef;--mt:#a3b6ab;--bd:#304035;--pr:#81db9c;--pr2:#69ca87;--ok:#80d99b;--hot:#ff877a}
 button,input,select{font:inherit;color:inherit}
@@ -604,6 +604,11 @@ kbd{border:1px solid var(--bd);border-radius:5px;padding:0 5px;font-size:11px;fo
  .fv{width:28px;height:28px;right:6px;top:6px}
  .hs{grid-auto-columns:46%;gap:10px}
 }
+/* store skin */
+.app{--bg:#f4f6f3;--sf:#fff;--sf2:#eef5ea;--tx:#1c1c1c;--mt:#5a6158;--bd:#e3e8df;--pr:#0c831f;--pr2:#096b19;--ac:#0c831f;--on:#fff;--ok:#0c831f;--hot:#c62828;--sel:#e7f5e9;--hbg:#f8cb46;--htx:#1c1c1c;--hmt:#4d4220;--hib:rgba(0,0,0,.07);--mk:#0c831f;--mkt:#f8cb46;--hsb:#0c831f;--hsbt:#fff}
+.app.dark{--bg:#121510;--sf:#1b2018;--sf2:#252c21;--tx:#f1f5ee;--mt:#aab5a5;--bd:#333d2e;--pr:#5fd16f;--pr2:#8fe39a;--ac:#16a32c;--on:#fff;--ok:#5fd16f;--hot:#ff877a;--sel:#203a22}
+header{background:var(--hbg);color:var(--htx);border-bottom:0;box-shadow:0 2px 8px rgba(0,0,0,.14)}header .logo small,header .flag{color:var(--hmt)}header .flag{background:var(--hib)}header .logo .mk{background:var(--mk);color:var(--mkt)}header .ib,header .hb{background:var(--hib);color:var(--htx);border-color:transparent}header .ib:hover,header .hb:hover{background:var(--hib);filter:brightness(1.15)}header .search input{background:#fff;color:#111;border-color:transparent}header .search input:focus{background:#fff;border-color:var(--hsb)}header .sb{background:var(--hsb);color:var(--hsbt)}header .dot{box-shadow:none}
+.card{border-radius:18px;border:0;box-shadow:0 2px 10px rgba(0,0,0,.07)}.btn,.sb{border-radius:14px}.ib,.hb,.search input{border-radius:12px}
 `;
   root.innerHTML = '<style>' + CSS + '</style><div class="app" id="app"></div>';
   const app = root.getElementById('app');

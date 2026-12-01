@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased
+- Panel has its own Blinkit look: yellow header, green buttons, large rounded cards. Light and dark themes both updated; features unchanged.
+
 ## v2.1.0
 - Redesigned the results panel around a compact toolbar with a live match count, more compact product cards, and a separate menu for scan settings and exports.
 - Added category and aisle filters, rupee budget bands, brand, unit comparisons, and deal signals such as lowest tracked price. Unit-price sorting compares like units only.
