@@ -4,7 +4,29 @@
  */
 (function () {
   'use strict';
-  if (window.__BDS__) { window.__BDS__.toggle(); return; }
+  const BUILD = { version: '2.2.0' };
+  const RELEASE_URL = 'https://satyamraj.in/Blinkit-Deals/';
+  function isNewerVersion(candidate, current) {
+    const valid = /^\d+\.\d+\.\d+$/;
+    if (typeof candidate !== 'string' || typeof current !== 'string' || !valid.test(candidate) || !valid.test(current)) return false;
+    const incoming = candidate.split('.').map(Number), running = current.split('.').map(Number);
+    for (let i = 0; i < 3; i++) if (incoming[i] !== running[i]) return incoming[i] > running[i];
+    return false;
+  }
+  const previous = window.__BDS__;
+  if (previous) {
+    const running = previous.build && previous.build.version;
+    if (running === BUILD.version || isNewerVersion(running, BUILD.version)) { previous.toggle(); return; }
+    // Older panel in this tab: replace it with this release.
+    if (previous.destroy) previous.destroy();
+    else {
+      previous.hide();
+      document.getElementById('fkm-host')?.remove();
+      for (const el of [...document.body.children]) if (el.shadowRoot?.querySelector('button.f[title^="Open "]')) { el.remove(); break; }
+      delete window.__BDS__;
+    }
+  }
+  let retired = false;
   // The page's own window (a userscript sandbox wraps `window`).
   const W = typeof unsafeWindow !== 'undefined' ? unsafeWindow : window;
 
@@ -416,6 +438,8 @@ header{display:flex;align-items:center;gap:10px;padding:0 clamp(16px,3vw,44px);h
 .logo .mk{width:38px;height:38px;border-radius:11px;background:var(--ac);color:var(--on);display:grid;place-items:center;flex:none}
 .logo b{display:block;font-weight:800;font-size:16px;letter-spacing:-.3px;line-height:1.15}
 .logo small{display:block;color:var(--mt);font-weight:600;font-size:11px;line-height:1.3;margin-top:3px}
+.build-badge{display:inline-block;margin-left:7px;vertical-align:middle;background:var(--hib,var(--sf2));color:inherit;border-radius:99px;padding:2px 7px;font-size:10px;font-weight:700;line-height:1.3;white-space:nowrap}
+.update-banner{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:6px 14px;background:var(--sf);color:var(--tx);border-bottom:1px solid var(--bd);font-size:12px;font-weight:650}.update-banner .btn{width:auto;height:30px;padding:0 12px;font-size:12px}
 .search{flex:1;max-width:540px;min-width:140px;position:relative;display:flex;align-items:center}
 .search .i{position:absolute;left:13px;color:#7a808c;pointer-events:none}
 .search input{width:100%;height:40px;border:1px solid var(--bd);border-radius:8px;padding:0 44px 0 40px;background:var(--bg);outline:0;font-size:14px}
@@ -804,7 +828,7 @@ header .search input::placeholder{color:#5f6368;opacity:1}
     const capture = typeof captureUI === 'function' && !OFFSITE;
     app.className = 'app' + (dark ? ' dark' : '');
     app.innerHTML = `<header>
- <div class="logo"><span class="mk">${ic('arrowdown', 20)}</span><div><b>Blinkit Deals</b><small>${OFFSITE ? 'Open Blinkit to scan' : 'Find better grocery deals'}</small></div></div>
+ <div class="logo"><span class="mk">${ic('arrowdown', 20)}</span><div><b>Blinkit Deals</b><span class="build-badge">v${BUILD.version}</span><small>${OFFSITE ? 'Open Blinkit to scan' : 'Find better grocery deals'}</small></div></div>
  <label class="search">${ic('search', 17)}<input data-in="q" aria-label="Search deals" placeholder="Search products, brands or aisles" value="${esc(S.q)}"><kbd>/</kbd></label><span class="sp"></span>
  ${capture ? '' : S.scanning ? `<button class="sb stop" data-act="stop">${ic('stop', 16)}<span class="lb">Stop</span></button>` : `<button class="sb" data-act="scan">${ic('scan', 16)}<span class="lb">Scan</span></button>`}
  <button class="hb tgb" data-act="tgopen" title="Telegram alerts">${ic('send', 16)}<span class="lb">Telegram</span><span class="dot ${store.tg.on && tgReady() ? 'on' : ''}"></span></button>
@@ -812,6 +836,7 @@ header .search input::placeholder{color:#5f6368;opacity:1}
  <button class="hb" data-act="panel" title="Shopping list">${ic('bag')}<span class="lb">List</span>${count ? `<span class="n">${count}</span>` : ''}</button>
  <button class="ib" data-act="side" title="Scan settings and exports" aria-expanded="${sideOpen}">${ic('menu')}</button>
  <button class="ib" data-act="close" title="Close (Esc)">${ic('x')}</button>${S.scanning ? `<div class="prog" style="width:${pct}%"></div>` : ''}</header>
+ ${updateVersion ? `<div class="update-banner"><span role="status">Update available v${esc(updateVersion)}</span><button class="btn ghost" data-act="update">Reload</button></div>` : ''}
  <div class="body">${sideOpen ? '<div class="scrim side" data-act="side"></div>' : ''}${sidebar()}${mainView()}</div>${S.panel ? '<div class="scrim" data-act="closepanel"></div>' : ''}${drawer()}${S.pick ? pickerUI() : ''}${S.tgm ? tgModal() : ''}<div class="toast" id="toast"></div>`;
     const m = root.getElementById('main'); if (m) m.scrollTop = keepScroll;
     const a = root.querySelector('aside'); if (a) a.scrollTop = sideScroll;
@@ -936,6 +961,7 @@ header .search input::placeholder{color:#5f6368;opacity:1}
     store._cache = store._cache || {};
     switch (a) {
       case 'close': api.hide(); break;
+      case 'update': void reloadBuild(); break;
       case 'theme': store.theme = app.classList.contains('dark') ? 'light' : 'dark'; save(); render(); break;
       case 'side': sideOpen = !sideOpen; render(); break;
       case 'panel': S.panel = !S.panel; render(); break;
@@ -986,6 +1012,7 @@ header .search input::placeholder{color:#5f6368;opacity:1}
     }
   });
   document.addEventListener('keydown', e => {
+    if (retired) return;
     if (host.style.display === 'none') return;
     const typing = root.activeElement && /INPUT|SELECT/.test(root.activeElement.tagName);
     if (e.key === 'Escape' && (S.pick || S.tgm)) { S.pick = false; S.tgm = false; render(); }
@@ -1030,13 +1057,59 @@ header .search input::placeholder{color:#5f6368;opacity:1}
     const n = S.products.size ? filtered().length : 0;
     fabRoot.querySelector('.n').textContent = n ? String(n) : '';
   }
+  let updateVersion = '', checkingUpdate = false, reloadingBuild = false;
+  async function releaseFile(path) {
+    const response = await fetch(RELEASE_URL + path + '?t=' + Date.now(), { cache: 'no-store' });
+    if (!response.ok) throw new Error('Release unavailable');
+    return response;
+  }
+  async function checkForUpdate() {
+    if (checkingUpdate) return;
+    checkingUpdate = true;
+    try {
+      const { version } = await (await releaseFile('version.json')).json();
+      const newer = isNewerVersion(version, BUILD.version) ? version : '';
+      if (!retired && newer !== updateVersion) {
+        updateVersion = newer;
+        if (host.style.display !== 'none') render();
+      }
+    } catch (e) { /* offline or blocked by the page */ }
+    finally { checkingUpdate = false; }
+  }
+  async function reloadBuild() {
+    if (reloadingBuild || !updateVersion) return;
+    reloadingBuild = true;
+    try {
+      const code = await (await releaseFile('dist/deals.js')).text();
+      if (retired) return;
+      const incoming = code.match(/^\/\*! Blinkit Deals release: (\d+\.\d+\.\d+) \*\//)?.[1];
+      if (!isNewerVersion(incoming, BUILD.version)) throw new Error('Release is not yet available');
+      if (typeof GM_xmlhttpRequest === 'function') {
+        new Function('window', 'GM_xmlhttpRequest', 'unsafeWindow', code)(window, GM_xmlhttpRequest, W);
+      } else {
+        (0, eval)(code);
+      }
+      if (!isNewerVersion(window.__BDS__?.build?.version, BUILD.version)) throw new Error('Release did not start');
+    } catch (e) { if (!retired || !window.__BDS__) location.reload(); }
+    finally { reloadingBuild = false; }
+  }
   const api = {
+    build: BUILD,
+    destroy() {
+      retired = true;
+      try { if (S.scanning && S.ctl) { S.ctl.stop = true; if (S.ctl.abort) S.ctl.abort(); } } catch (e) { /* scan already over */ }
+      clearTimeout(rq); clearTimeout(tt);
+      if (typeof smartTimer !== 'undefined') clearInterval(smartTimer);
+      if (host.style.display !== 'none') document.documentElement.style.overflow = prevOverflow;
+      host.remove(); fab.remove(); delete window.__BDS__;
+    },
     runSelfTest() { return selfTest(); },
-    show() { fab.style.display = 'none'; host.style.display = 'block'; if (!OFFSITE && !S.scanning && !S.products.size && typeof captureUI !== 'function') setTimeout(openPicker, 300); prevOverflow = document.documentElement.style.overflow; document.documentElement.style.overflow = 'hidden'; render(); },
+    show() { void checkForUpdate(); fab.style.display = 'none'; host.style.display = 'block'; if (!OFFSITE && !S.scanning && !S.products.size && typeof captureUI !== 'function') setTimeout(openPicker, 300); prevOverflow = document.documentElement.style.overflow; document.documentElement.style.overflow = 'hidden'; render(); },
     hide() { host.style.display = 'none'; document.documentElement.style.overflow = prevOverflow; updateFab(); placeFab(); fab.style.display = 'block'; },
     toggle() { host.style.display === 'none' ? api.show() : api.hide(); }
   };
   window.__BDS__ = api;
+  console.log('[Blinkit Deals] v' + BUILD.version);
   document.body.appendChild(host);
   document.body.appendChild(fab);
   api.show();
