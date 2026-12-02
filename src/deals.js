@@ -491,6 +491,7 @@ header{display:flex;align-items:center;gap:10px;padding:0 clamp(16px,3vw,44px);h
 .search input{width:100%;height:40px;border:1px solid var(--bd);border-radius:8px;padding:0 44px 0 40px;background:var(--bg);outline:0;font-size:14px}
 .search input:focus{border-color:var(--pr);background:var(--sf)}
 .search input::placeholder{color:var(--mt)}
+.fld::placeholder{color:inherit;opacity:.75}
 .search kbd{position:absolute;right:10px;color:var(--mt);background:var(--sf);border:1px solid var(--bd)}
 .sp{flex:1}
 .ib,.hb,.sb{height:40px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:13px;white-space:nowrap;position:relative;transition:background .15s}
