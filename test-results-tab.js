@@ -191,6 +191,8 @@ function mkItem(id, disc, oos) {
     const OFFSITE = false, S = { products: new Map() }, tgReady = () => !!(store.tg.token && store.tg.chat);
     const toast = () => {}, render = toast, scheduleRender = toast, save = toast, recordPrices = toast;
     const ingest = items => items.forEach(p => S.products.set(p.id, p));
+    const scanPlan = () => ({ mode: 'deep', depth: store.depth, st: store }), scanLog = [], loggedFetch = (...a) => P.fetchPage(...a);
+    let scanInfo = null;
     let notified = [];
     const notify = () => { notified = [...S.products.keys()]; };
     const scan = async ${grabFn('scan')};
