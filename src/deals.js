@@ -298,6 +298,7 @@
       const items = await P.fetchPage(job, page, ...rest);
       row.pages = Math.max(row.pages, page); row.items += (items && items.length) || 0;
       if (items && items.error) row.error = String(items.error);
+      if (items && items.nextJob) scanRows.set(items.nextJob, row);
       return items;
     } catch (e) { row.error = String((e && e.message) || e); throw e; }
   }
