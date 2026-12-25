@@ -598,7 +598,7 @@ header{display:flex;align-items:center;gap:10px;padding:0 clamp(16px,3vw,44px);h
 .update-banner{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:6px 14px;background:var(--sf);color:var(--tx);border-bottom:1px solid var(--bd);font-size:12px;font-weight:650}.update-banner .btn{width:auto;height:30px;padding:0 12px;font-size:12px}
 .seg.modes{display:flex}.seg.modes button{flex:1;padding:0 6px;white-space:nowrap;justify-content:center;height:36px}
 .scan-log summary{cursor:pointer;font-size:12px;font-weight:700;color:var(--mt);margin-top:8px}.scan-log div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 8px;padding:6px 0;border-bottom:1px solid var(--bd);font-size:12px}.scan-log div span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}.scan-log div b{white-space:nowrap}.scan-log div small{flex-basis:100%;color:var(--hot)}.scan-log div.bad span{color:var(--hot)}
-.search{flex:1;max-width:540px;min-width:140px;position:relative;display:flex;align-items:center}
+.search{flex:99;max-width:540px;min-width:140px;position:relative;display:flex;align-items:center}
 .search .i{position:absolute;left:13px;color:#7a808c;pointer-events:none}
 .search input{width:100%;height:40px;border:1px solid var(--bd);border-radius:8px;padding:0 92px 0 40px;background:var(--bg);outline:0;font-size:14px}
 .search input:focus{border-color:var(--pr);background:var(--sf)}
