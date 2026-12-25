@@ -12,7 +12,7 @@ Scans the Blinkit keyword groups and collections you pick and shows the biggest 
 - **Second fetch shape:** when a collection's first page returns nothing, the scanner switches to keyword search (`/v1/layout/search`) for that subcategory and keeps paging through that search.
 - **Full listing request body:** `listing_widgets` now sends the complete body the site itself sends (collection filters/properties, snippet types, totals) instead of the short form, and search requests use the site's exact field types (`page_index`/`offset`/`limit` as numbers, `oos_visibility` as `"true"`).
 - **Discount-cutoff paging:** pages come back sorted by discount, so paging stops once a page is short or its tail falls below the configured minimum discount (or is all sold out). Default depth is 2 pages per category (up to 5 in the picker).
-- **In-browser self-test:** a Self-test button in the sidebar runs the parser, the discount cutoff, the fallback decision and the error messages over built-in fixtures and reports pass/fail. Same checks run in `node test-results-tab.js`.
+- **In-browser self-test:** a Self-test button in Tools runs the parser, the discount cutoff, the fallback decision and the error messages over built-in fixtures and reports pass/fail. Same checks run in `node test-results-tab.js`.
 - **JSON export** alongside CSV; CSV building is now a shared helper covered by the test.
 - **Bot:** `bot/platform.js` uses the full listing body and cutoff, retries empty collections as keyword searches, and scans **multiple pincodes** — set `BLINKIT_LOCATIONS="lat,lon;lat,lon"` to merge results across delivery areas, deduped by product id; a failing location is skipped instead of failing the run. `bot/config.json` adds Atta/Rice/Dal, Chips & Namkeen and Baby Care collections.
 - **Bookmark name fixed:** the install button now reads **Blinkit Deals** instead of the generic “PriceDrop Hunter”, so the bookmark you drag to your bookmarks bar is named after this store.
@@ -91,7 +91,7 @@ Uses Blinkit's own web endpoints (`/v1/layout/search` and `/v1/layout/listing_wi
 
 ## Troubleshooting
 
-- **Blank results / "0 products":** read the message under the checklist — it names the cause. Open blinkit.com, set your delivery address, then scan again (or enter latitude and longitude in the sidebar).
+- **Blank results / "0 products":** read the message under the checklist — it names the cause. Open blinkit.com, set your delivery address, then scan again (or enter latitude and longitude in Tools).
 - **HTTP 403:** Blinkit blocked the request — usually a datacentre IP. Retry from your own blinkit.com tab; for the bot, use a self-hosted runner.
 - **Rate limited (429):** wait a few minutes and retry; the scan already backs off and retries.
 - **Only some categories empty:** that aisle may genuinely have no deals at your minimum discount — lower it, or pick fewer categories for a faster scan (28 collections × 2 pages takes a while).
